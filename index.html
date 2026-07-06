@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PissOff Button</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    font-family: sans-serif;
+}
+
+button {
+    font-size: 2rem;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 12px;
+    background: #5865F2;
+    color: white;
+    cursor: pointer;
+    transition: transform .15s, background .15s;
+}
+
+button:hover {
+    background: #4752C4;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+</style>
+</head>
+<body>
+
+<button id="pissof">PissOff</button>
+
+<script>
+const WEBHOOK = "https://discord.com/api/webhooks/1523706937261297816/4i4r4ycVGNtn-utJL1TVGUioDqIoDt-p4_ZXGpg5NA6Ym1-oqzWf54ZRbwxZDLYDD0xq";
+
+document.getElementById("pissof").addEventListener("click", async () => {
+    try {
+        const res = await fetch(WEBHOOK, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: "Astral",
+                avatar_url: "https://cdn.discordapp.com/attachments/1307300866373586975/1523707940572495872/j473mdw.png?ex=6a4d171a&is=6a4bc59a&hm=65c736931d533d5e46c8020cd5fc562ea8ddbb882c6a6cda46ab6b556eeb169e&animated=true",
+                content: "I am jerry",
+                embeds: [
+                    {
+                        image: {
+                            url: "https://cdn.discordapp.com/attachments/1346155709305196605/1523706739827146762/image.png?ex=6a4d15fb&is=6a4bc47b&hm=72d0a4393b76f2ccce31707f6f719c1a13df36bfadaac3253997422e81454fb9&animated=true"
+                        }
+                    }
+                ]
+            })
+        });
+
+        if (res.ok) {
+            alert("Sent!");
+        } else {
+            alert("Failed: " + res.status);
+        }
+    } catch (e) {
+        alert(e);
+    }
+});
+</script>
+
+</body>
+</html>
